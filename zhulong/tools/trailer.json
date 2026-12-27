@@ -1,0 +1,178 @@
+[
+ {
+  "n": "a1",
+  "q": "ch=night&n=1500",
+  "t": 5.625,
+  "ui": "line",
+  "fin": 0.4,
+  "js": "skip(20);hold();S.tick=null;W.ui.hud(false);P.control=false;P.god=true; const e=new V(),f=new V(0,0,1),r=new V(),q=new V(),cp=new V(),cl=new V(),x=new V(),y=new V(),z=new V();skip(200);W.head.eyePos(e);f.applyQuaternion(H.quat);r.set(f.z,0,-f.x).normalize();const u=new V().crossVectors(f,r).normalize();W.swarm.lose(1380); const eye=t=>{cp.copy(e).addScaledVector(f,mix(80,142,ss(-.6,6.4,t))).addScaledVector(r,mix(-14,3,ss(-1,4.4,t))).addScaledVector(u,mix(-2,-8,ss(-.6,6,t)));cl.copy(e).addScaledVector(u,mix(-1,-3,ss(0,5,t)));}; const pos=(t,o)=>{eye(t);const k=ss(-1.6,3.2,t);z.copy(cl).sub(cp).normalize();x.crossVectors(z,u).normalize();y.crossVectors(x,z);return o.copy(cp).addScaledVector(z,15).addScaledVector(x,mix(-8.8,-.1,k)).addScaledVector(y,mix(-3.2,-1.7,k));}; P.warp(pos(-3,q).clone(),0,0);P.faceDir=r.clone();P.auto=new V();let c=-3;S.tick=dt=>{c+=dt;P.vel.copy(pos(c+dt,q)).sub(P.pos).divideScalar(Math.max(dt,.001)).clampLength(0,60);P.auto.copy(P.vel);P.faceDir.lerp(c>1.4?q.copy(f).negate():r,.05).normalize();};skip(144); cam(t=>{eye(t);return {p:cp.clone(),l:cl.clone(),fov:42};}); at(3.5,()=>{const s0=S.tick;let k=0;S.tick=dt=>{s0(dt);k=Math.min(1,k+dt/1.1);W.head.set.stone=1-.3*k;D.eye=.1+.12*k;};D.eye=.1;A.play('growl',{p:e,k:1.5});A.play('loosen',{p:e,k:1});W.rig.shake(.5);}); say(.6,'三百年前，它闭上了眼。',4);"
+ },
+ {
+  "n": "a2",
+  "q": "ch=night&n=2600",
+  "t": 3.75,
+  "js": "skip(20);hold();S.tick=null;W.ui.hud(false);P.control=false;P.god=true; P.warp(new V(-560,150,2500),0,0);P.faceDir=new V(0,0,-1);P.auto=new V(0,1,-7);P.calm=.5;skip(150);let v=7,c=-.6; S.tick=dt=>{c+=dt;const g=ss(1.3,2.5,c);v=mix(7,112,g);P.auto.set(0,2+8*g,-v);P.boost=g;P.calm=.5*(1-g);}; cam(t=>{const g=ss(1.4,3.1,t);return {p:P.pos.clone().add(new V(mix(2.7,2.2,g),mix(-.7,.9,g),mix(4.2,10.5,g))),l:P.pos.clone().add(new V(mix(-1.2,-5,g),mix(.9,4.5,g),mix(-2,-40,g))),fov:mix(44,60,g)};}); at(1.3,()=>{A.play('draw',{k:1.2});A.play('boost',{k:1.2});W.rig.shake(.3);});"
+ },
+ {
+  "n": "b1",
+  "q": "ch=night&n=4200",
+  "t": 2.4,
+  "js": "skip(20);hold();S.tick=null;W.ui.hud(false);P.control=false;P.god=true;const lamp=(x,y,z,c,r)=>{const o={pos:new V(),color:new V(...c),radius:r},s0=S.tick;W.film.push(o);S.tick=dt=>{s0?.(dt);o.pos.copy(P.pos).add(q0.set(x,y,z));};},q0=new V(); P.warp(new V(-540,96,2350),0,0);P.faceDir=new V(0,0,-1);S.tick=()=>{P.auto.set(Math.sin(W.t*1.3)*9,(96-P.pos.y)*1.5,-96);P.boost=1;};P.auto=new V();lamp(3.4,2.2,-5.5,[6,8,12],17);skip(150); cam(t=>({p:P.pos.clone().add(new V(3.2-t*.9,.1+t*.2,-5.6+t*.5)),l:P.pos.clone().add(new V(-1,.55,3)),fov:44}));"
+ },
+ {
+  "n": "b2",
+  "q": "bot=show&ch=night&n=900",
+  "t": 4.8,
+  "ui": "line",
+  "js": "until(()=>!P.control);say(.5,'这些剑，是从前去叫醒它的人留下的。',4.2);"
+ },
+ {
+  "n": "b3",
+  "q": "bot=show&ch=night&n=900",
+  "t": 2.4,
+  "js": "until(()=>W.wraith.list.some(w=>w.alive&&w.kind==='lancer'));hold();W.rig.shot.dur=9;skip(0);"
+ },
+ {
+  "n": "b4",
+  "q": "bot=show&ch=night&n=900",
+  "t": 2.4,
+  "js": "until(()=>W.wraith.list.some(w=>w.alive&&w.kind==='bell'));hold();W.rig.shot.dur=9;skip(14);"
+ },
+ {
+  "n": "b5",
+  "q": "bot=show&ch=night&n=4600",
+  "t": 2.4,
+  "ui": 1,
+  "js": "until(()=>W.wraith.list.some(w=>w.alive&&w.kind==='bell'));skip(144);"
+ },
+ {
+  "n": "c1",
+  "q": "bot=show&ch=breath&n=7800",
+  "t": 6,
+  "ui": "line",
+  "js": "skip(354);say(.1,'山在呼吸。',1.6);say(4.3,'……那不是山。',2);"
+ },
+ {
+  "n": "c2",
+  "q": "bot=show&ch=nails&n=7800",
+  "t": 3,
+  "ui": 1,
+  "js": "const near=(i,t)=>{const n=W.body.nails[i];const s0=S.tick;S.tick=dt=>{s0?.(dt);if(!n.dead)n.hp=Math.max(n.hp,.12);};at(t,()=>{S.tick=s0;n.hp=0;D.breakNail(i);});};until(()=>C.nailT>.5&&W.body.nails[C.nailI].hp<.4);near(C.nailI,1.5);"
+ },
+ {
+  "n": "c2b",
+  "q": "bot=show&ch=nails&n=7800",
+  "t": 3,
+  "ui": 1,
+  "p": 0.05,
+  "js": "until(()=>D.brk>1);at(-.05,()=>A.play('break',{p:W.dragon.last?.pos||P.pos,k:1.2}));"
+ },
+ {
+  "n": "c2c",
+  "q": "bot=show&ch=nails&n=8600",
+  "t": 3,
+  "ui": 1,
+  "js": "until(()=>D.brk>0&&C.ult&&C.t>.2);"
+ },
+ {
+  "n": "c3",
+  "q": "bot=show&ch=wake&n=9200",
+  "t": 8.5,
+  "js": "until(()=>W.Sky.uMoonR.value>.1);skip(138);"
+ },
+ {
+  "n": "d1",
+  "q": "bot=show&ch=wake&n=9200",
+  "t": 2.5,
+  "ui": "line",
+  "js": "until(()=>W.serpent.state==='ring');skip(50);say(.15,'别让它看见你。',2.1);"
+ },
+ {
+  "n": "d2",
+  "q": "bot=show&ch=eye&n=9200",
+  "t": 2.5,
+  "ui": 1,
+  "js": "skip(530);"
+ },
+ {
+  "n": "d3",
+  "q": "bot=show&ch=eye&n=9200",
+  "t": 2.5,
+  "ui": 1,
+  "p": 0.05,
+  "js": "until(()=>D.mode==='lock');until(()=>D.eye===0,2000);at(-.05,()=>A.play('bell',{p:H.pos,k:.6}));"
+ },
+ {
+  "n": "e1",
+  "q": "bot=show&ch=winter&n=9000",
+  "t": 3.2,
+  "ui": "line",
+  "js": "skip(138);say(.1,'吹为冬。',2.2);"
+ },
+ {
+  "n": "e3",
+  "q": "bot=show&ch=summer&n=8700",
+  "t": 3.2,
+  "ui": 1,
+  "js": "skip(200);P.god=true;W.ui.clearLines();skip(50);say(.1,'呼为夏。',2.2);"
+ },
+ {
+  "n": "e4",
+  "q": "bot=show&ch=summer&n=8700",
+  "t": 1.6,
+  "js": "skip(200);P.god=true;until(()=>W.serpent.state==='strike');P.god=true;const b=new V(),m=new V().copy(H.pos); let sd=0;cam(t=>{m.lerp(H.pos,.12);b.copy(P.pos).sub(m).setY(0).normalize();if(!sd){const f=k=>W.terrain.ray(P.pos,new V(b.z*k,.2,-b.x*k).normalize(),80);sd=f(1)>f(-1)?1:-1;}return {p:P.pos.clone().addScaledVector(b,17).add(new V(b.z*17*sd,5,-b.x*17*sd)),l:P.pos.clone().lerp(m,.28),fov:66};},{solid:true});at(1.05,()=>{W.input.roll=true;});"
+ },
+ {
+  "n": "f1",
+  "q": "bot=show&ch=last&n=9200",
+  "t": 8,
+  "ui": "line",
+  "js": "until(()=>P.ult>0);say(.1,'所有的剑，都借我。',3.6);"
+ },
+ {
+  "n": "f1c",
+  "q": "bot=show&ch=last&n=9200",
+  "t": 1.875,
+  "p": 0.05,
+  "js": "until(()=>P.ult>0);until(()=>S.staged);at(-.05,()=>{A.play('slash',{k:1.5});A.play('pain',{p:H.pos,k:1.6});});"
+ },
+ {
+  "n": "f2",
+  "q": "bot=show&ch=dawn&n=9200",
+  "t": 3.75,
+  "js": "until(()=>S.pull>.524);"
+ },
+ {
+  "n": "g1",
+  "q": "bot=show&ch=dawn&n=9200",
+  "t": 7.5,
+  "js": "until(()=>D.calm===1);"
+ },
+ {
+  "n": "g2",
+  "q": "bot=show&ch=dawn&n=9200",
+  "t": 3.75,
+  "p": 0.05,
+  "js": "let hit=0;const B=W.arch.bell,r=B.ring;B.ring=(...a)=>{hit=1;return r.apply(B,a);};until(()=>D.calm===1);until(()=>hit);hold();W.rig.shot.dur=9;at(-.05,()=>A.play('bell',{p:B.pos,k:1.5}));"
+ },
+ {
+  "n": "g3",
+  "q": "bot=show&ch=dawn&n=9200",
+  "t": 3.75,
+  "js": "until(()=>S.bloom);skip(84);"
+ },
+ {
+  "n": "g4",
+  "q": "bot=show&ch=free&n=9200",
+  "t": 3.75,
+  "js": "until(()=>{W.input.done=true;return P.ride&&P.ride.v===1&&!P.ride.o.lengthSq();});skip(20);"
+ },
+ {
+  "n": "g5",
+  "q": "bot=show&ch=free&n=9200",
+  "t": 9.375,
+  "ui": "title",
+  "fout": 1.2,
+  "js": "hold();P.auto=new V(.3,0,-1.2);W.ui.card('','');cam(t=>({p:P.pos.clone().add(new V(-.2-t*.05,.5,7.8+t*.1)),l:P.pos.clone().add(new V(13,4.5,-14.8)),fov:46}));skip(80);W.ui.title(true);"
+ }
+]

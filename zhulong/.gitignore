@@ -1,0 +1,7 @@
+node_modules/
+.venv/
+shots/
+dist/
+__pycache__/
+release/
+ref/

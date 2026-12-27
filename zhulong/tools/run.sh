@@ -1,0 +1,3 @@
+#!/bin/bash
+# 跑浏览器工具，跑完自动关掉自己的 Chrome，把内存还回去。用法：tools/run.sh 浏览器端口 命令…
+port="$1"; shift; CPORT="$port" "$@"; r=$?; node "$(dirname "$0")/close.mjs" "$port" >/dev/null 2>&1; exit $r
